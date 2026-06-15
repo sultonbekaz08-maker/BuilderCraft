@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Minecraft Fayllar Markazi</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-image: url('{{ url_for("static", filename="bg.jpg") }}');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white; 
+            text-align: center; 
+            padding: 50px;
+            margin: 0;
+        }
+        .container {
+            background-color: rgba(44, 62, 80, 0.85); /* Orqa fonni biroz xiralashtiramizki, yozuvlar ko'rinsin */
+            padding: 30px;
+            border-radius: 20px;
+            display: inline-block;
+            min-width: 400px;
+        }
+        h1 { color: #2ecc71; border-bottom: 2px solid #2ecc71; display: inline-block; padding-bottom: 10px; }
+        .file-list { list-style: none; padding: 0; margin-top: 30px; }
+        .file-item { 
+            background: #34495e; 
+            margin: 15px auto; 
+            padding: 15px; 
+            width: 300px; 
+            border-radius: 10px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        a { 
+            background-color: #e67e22; 
+            color: white; 
+            padding: 8px 15px; 
+            border-radius: 5px; 
+            text-decoration: none; 
+            font-weight: bold; 
+        }
+        a:hover { background-color: #d35400; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Minecraft Fayllar Markazi</h1>
+        <ul class="file-list">
+            {% for file in files %}
+            <li class="file-item">
+                <span>{{ file }}</span>
+                <a href="/download/{{ file }}">Yuklash</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
